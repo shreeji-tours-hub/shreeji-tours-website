@@ -1,6 +1,4 @@
 import { notFound } from "next/navigation";
-import Navbar from "@/app/components/Navbar";
-import Footer from "@/app/components/Footer";
 import { getTour } from "@/app/controller/tour.controller";
 import TourDetails from "@/app/components/common/tour-details/tour-details";
 
@@ -22,10 +20,6 @@ export default async function TourPage({ params }: Props) {
   }
 
   return (
-    <>
-      <Navbar />
-      <TourDetails tour={tour} />
-      <Footer />
-    </>
+    <TourDetails tour={tour} />
   );
 }

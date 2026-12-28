@@ -546,6 +546,216 @@
    INCLUSIONS / EXCLUSIONS
 ===================================================== */
 
+/* =====================================================
+   GALLERY
+===================================================== */
+
+/* =====================================================
+   DATES & PRICING
+===================================================== */
+
+.datesPricingSection {
+  padding: 75px 0;
+
+  background: #fff;
+}
+
+.datesPricingGrid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 28px;
+}
+
+.datesBox,
+.pricingBox {
+  padding: 36px;
+
+  border: 1px solid #e5e9f2;
+  border-radius: 14px;
+
+  background: #fff;
+
+  box-shadow: 0 8px 22px rgba(16, 45, 97, 0.06);
+}
+
+.datesBox h2,
+.pricingBox h2 {
+  margin: 0 0 24px;
+
+  color: #102d61;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 32px;
+  line-height: 1.25;
+}
+
+.dateRow {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 20px;
+}
+
+.dateRow span {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: #6b7280;
+
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.dateRow strong {
+  color: #171717;
+
+  font-size: 18px;
+}
+
+.pricingBox ul {
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.pricingBox li {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  padding: 16px 0;
+
+  border-bottom: 1px solid #eef1f6;
+}
+
+.pricingBox li:last-child {
+  border-bottom: none;
+}
+
+.pricingBox li strong {
+  display: block;
+
+  color: #171717;
+
+  font-size: 17px;
+}
+
+.pricingBox li span {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #6b7280;
+
+  font-size: 14px;
+}
+
+.pricingBox li b {
+  color: #a80000;
+
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.registerRow {
+  margin-top: 36px;
+
+  text-align: center;
+}
+
+.registerButton {
+  display: inline-block;
+
+  padding: 16px 42px;
+
+  border-radius: 6px;
+
+  background: #a80000;
+  color: #fff;
+
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  transition: background 0.2s ease;
+}
+
+.registerButton:hover {
+  background: #820000;
+}
+
+@media (max-width: 800px) {
+  .datesPricingGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gallerySection {
+  padding: 75px 0;
+
+  background: #f7f9fc;
+}
+
+.galleryGrid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 18px;
+}
+
+.galleryItem {
+  display: block;
+
+  overflow: hidden;
+
+  aspect-ratio: 4 / 3;
+
+  border-radius: 12px;
+
+  background: #e5e9f2;
+
+  box-shadow: 0 8px 22px rgba(16, 45, 97, 0.08);
+}
+
+.galleryItem img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+
+  transition: transform 0.4s ease;
+}
+
+.galleryItem:hover img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 950px) {
+  .galleryGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .galleryGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .inclusionSection {
   padding: 65px 0 75px;
 

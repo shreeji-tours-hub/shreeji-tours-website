@@ -6,6 +6,22 @@ interface Props {
   tour: any;
 }
 
+/* Dates are stored as "YYYY-MM-DD"; format in UTC so the day never shifts. */
+function formatDate(value?: string) {
+  if (!value) return "To be announced";
+
+  return new Date(value).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+function formatPrice(amount: number, currency = "INR") {
+  return `${currency} ${Number(amount).toLocaleString("en-IN")}`;
+}
+
 export default async function TourDetails({ tour }: Props) {
   return (
     <>
@@ -158,6 +174,7 @@ export default async function TourDetails({ tour }: Props) {
 
                 {/* TOUR HIGHLIGHTS */}
 
+                {tour.highlights?.length > 0 && (
                 <div className={styles.highlights}>
                   <div className={styles.highlightsHeader}>
                     <span className={styles.highlightLabel}>
@@ -176,6 +193,7 @@ export default async function TourDetails({ tour }: Props) {
                     ))}
                   </div>
                 </div>
+                )}
               </div>
             </div>
           </div>
@@ -185,6 +203,7 @@ export default async function TourDetails({ tour }: Props) {
             ITINERARY
         ===================================================== */}
 
+        {tour.itinerary?.length > 0 && (
         <section className={styles.itinerarySection}>
           <div className={styles.container}>
             <div className={styles.sectionHeading}>
@@ -271,11 +290,118 @@ export default async function TourDetails({ tour }: Props) {
             </div>
           </div>
         </section>
+        )}
+
+        {/* =====================================================
+            DATES & PRICING (OPTIONAL)
+        ===================================================== */}
+
+        {(tour.startDate ||
+          tour.endDate ||
+          tour.pricing?.length > 0 ||
+          tour.registrationLink) && (
+          <section className={styles.datesPricingSection}>
+            <div className={styles.container}>
+              <div className={styles.datesPricingGrid}>
+                {(tour.startDate || tour.endDate) && (
+                  <div className={styles.datesBox}>
+                    <span className={styles.sectionLabel}>TRIP DATES</span>
+
+                    <h2>When You Travel</h2>
+
+                    <div className={styles.dateRow}>
+                      <div>
+                        <span>Start Date</span>
+                        <strong>{formatDate(tour.startDate)}</strong>
+                      </div>
+
+                      <div>
+                        <span>End Date</span>
+                        <strong>{formatDate(tour.endDate)}</strong>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {tour.pricing?.length > 0 && (
+                  <div className={styles.pricingBox}>
+                    <span className={styles.sectionLabel}>PRICING</span>
+
+                    <h2>Price per Person</h2>
+
+                    <ul>
+                      {tour.pricing.map((option, index) => (
+                        <li key={`${option.label}-${index}`}>
+                          <div>
+                            <strong>{option.label}</strong>
+                            {option.note && <span>{option.note}</span>}
+                          </div>
+
+                          <b>
+                            {formatPrice(option.pricePerPerson, option.currency)}
+                          </b>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+
+              {tour.registrationLink && (
+                <div className={styles.registerRow}>
+                  <a
+                    href={tour.registrationLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.registerButton}
+                  >
+                    Register Now →
+                  </a>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        {/* =====================================================
+            GALLERY
+        ===================================================== */}
+
+        {tour.galleryImages?.length > 0 && (
+          <section className={styles.gallerySection}>
+            <div className={styles.container}>
+              <div className={styles.sectionHeading}>
+                <span className={styles.sectionLabel}>PHOTO GALLERY</span>
+
+                <h2>Glimpses of the Journey</h2>
+              </div>
+
+              <div className={styles.galleryGrid}>
+                {tour.galleryImages.map((image, index) => (
+                  <a
+                    key={image.url ?? index}
+                    href={image.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.galleryItem}
+                  >
+                    <img
+                      src={image.url}
+                      alt={image.alt || `${tour.title} photo ${index + 1}`}
+                      loading="lazy"
+                    />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* =====================================================
             INCLUSIONS / EXCLUSIONS
         ===================================================== */}
 
+        {(tour.inclusions?.length > 0 || tour.exclusions?.length > 0) && (
         <section className={styles.inclusionSection}>
           <div className={styles.container}>
             <div className={styles.inclusionGrid}>
@@ -283,6 +409,7 @@ export default async function TourDetails({ tour }: Props) {
                   INCLUSIONS
               ===================================================== */}
 
+              {tour.inclusions?.length > 0 && (
               <div className={styles.inclusionBox}>
                 <div className={styles.inclusionHeader}>
                   <span className={styles.sectionLabel}>INCLUDED</span>
@@ -302,11 +429,13 @@ export default async function TourDetails({ tour }: Props) {
                   ))}
                 </ul>
               </div>
+              )}
 
               {/* =====================================================
                   EXCLUSIONS
               ===================================================== */}
 
+              {tour.exclusions?.length > 0 && (
               <div className={styles.inclusionBox}>
                 <div className={styles.inclusionHeader}>
                   <span className={styles.sectionLabel}>NOT INCLUDED</span>
@@ -330,9 +459,11 @@ export default async function TourDetails({ tour }: Props) {
                   ))}
                 </ul>
               </div>
+              )}
             </div>
           </div>
         </section>
+        )}
       </main>
 
       <Footer />

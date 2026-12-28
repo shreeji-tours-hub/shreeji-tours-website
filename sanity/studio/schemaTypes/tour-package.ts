@@ -68,11 +68,120 @@ export const tourPackage = defineType({
     }),
 
     defineField({
+      name: 'startDate',
+      title: 'Trip Start Date',
+      description: 'Optional. First day of the trip.',
+      type: 'date',
+    }),
+
+    defineField({
+      name: 'endDate',
+      title: 'Trip End Date',
+      description: 'Optional. Last day of the trip.',
+      type: 'date',
+      validation: (Rule) =>
+        Rule.custom((endDate, context) => {
+          const startDate = (context.document as {startDate?: string})?.startDate
+          if (!endDate || !startDate) return true
+          return endDate >= startDate || 'End date cannot be before the start date'
+        }),
+    }),
+
+    defineField({
+      name: 'pricing',
+      title: 'Pricing Options (per person)',
+      description: 'Optional. Add one entry per option, e.g. "Twin Sharing" or "Single Occupancy".',
+      type: 'array',
+      of: [
+        {
+          type: 'object',
+          name: 'pricingOption',
+          title: 'Pricing Option',
+          fields: [
+            defineField({
+              name: 'label',
+              title: 'Option Name',
+              type: 'string',
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: 'pricePerPerson',
+              title: 'Price per Person',
+              type: 'number',
+              validation: (Rule) => Rule.required().min(0),
+            }),
+            defineField({
+              name: 'currency',
+              title: 'Currency',
+              type: 'string',
+              initialValue: 'INR',
+              description: 'e.g. INR, USD, EUR',
+            }),
+            defineField({
+              name: 'note',
+              title: 'Note',
+              type: 'string',
+              description: 'Optional, e.g. "Includes airport transfers"',
+            }),
+          ],
+          preview: {
+            select: {
+              label: 'label',
+              price: 'pricePerPerson',
+              currency: 'currency',
+            },
+            prepare({label, price, currency}) {
+              return {
+                title: label,
+                subtitle: price != null ? `${currency || 'INR'} ${price} per person` : '',
+              }
+            },
+          },
+        },
+      ],
+    }),
+
+    defineField({
+      name: 'registrationLink',
+      title: 'Registration Link',
+      description: 'Optional. Google Form (or any sign-up link) for this trip.',
+      type: 'url',
+      validation: (Rule) =>
+        Rule.uri({scheme: ['http', 'https']}),
+    }),
+
+    defineField({
       name: 'coverImage',
       title: 'Cover Image',
       type: 'image',
       options: {
         hotspot: true,
+      },
+    }),
+
+    defineField({
+      name: 'gallery',
+      title: 'Gallery Images',
+      description: 'Photos showcasing this tour. Shown in the gallery section of the tour page.',
+      type: 'array',
+      of: [
+        {
+          type: 'image',
+          options: {
+            hotspot: true,
+          },
+          fields: [
+            defineField({
+              name: 'alt',
+              title: 'Alt Text',
+              type: 'string',
+              description: 'Short description of the photo (used for accessibility and SEO).',
+            }),
+          ],
+        },
+      ],
+      options: {
+        layout: 'grid',
       },
     }),
 

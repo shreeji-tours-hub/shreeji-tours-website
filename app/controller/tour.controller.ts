@@ -64,6 +64,10 @@ export const getTour = async (slug: string) => {
     `*[_type == "tourPackage" && slug.current == $slug][0]{
     ...,
     "coverImage": coverImage.asset->url,
+    "galleryImages": gallery[]{
+      "url": asset->url,
+      "alt": alt,
+    },
     tour->{...}
   }`,
     {
