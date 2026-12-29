@@ -126,6 +126,91 @@
 }
 
 /* =========================
+   DROPDOWN (desktop)
+========================= */
+
+.navItem {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.parentButton {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+
+  color: #8b1a1a;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  position: relative;
+
+  transition: color 0.25s ease;
+}
+
+.parentButton:hover {
+  color: #c69214;
+}
+
+.chevron {
+  font-size: 11px;
+  transition: transform 0.25s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  min-width: 230px;
+  padding: 8px 0;
+
+  flex-direction: column;
+
+  background: #fff8e7;
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+
+  z-index: 1200;
+}
+
+.dropdownOpen {
+  display: flex;
+}
+
+.navLinks .dropdown a {
+  height: auto;
+  width: auto;
+  padding: 11px 20px;
+
+  color: #8b1a1a;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  border-bottom: none;
+}
+
+.navLinks .dropdown a:hover {
+  background: rgba(198, 146, 20, 0.12);
+  color: #c69214;
+}
+
+/* =========================
    MOBILE BUTTON
 ========================= */
 
@@ -289,5 +374,58 @@
 
   .whatsappButton span {
     display: none;
+  }
+}
+
+/* =========================
+   MOBILE DROPDOWN
+========================= */
+
+@media (max-width: 850px) {
+  .navItem {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  .parentButton {
+    width: 100%;
+    height: auto;
+    justify-content: space-between;
+
+    padding: 18px 24px;
+    border-bottom: 1px solid #eeeeee;
+
+    color: #222222;
+    font-size: 16px;
+  }
+
+  .parentButton:hover {
+    background: #fafafa;
+    color: #ddac1a;
+  }
+
+  .dropdown {
+    position: static;
+    transform: none;
+    min-width: 0;
+    padding: 0;
+
+    border-radius: 0;
+    box-shadow: none;
+    background: #fafafa;
+  }
+
+  .navLinks .dropdown a {
+    padding: 14px 24px 14px 40px;
+    color: #444444;
+    font-size: 15px;
+    font-weight: 500;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .navLinks .dropdown a:hover {
+    background: #f0f0f0;
+    color: #ddac1a;
   }
 }

@@ -1,4 +1,19 @@
-export const navbarLinks = [
+export type NavChild = {
+  label: string;
+  href: string;
+};
+
+export type NavItem = {
+  label: string;
+  href?: string;
+  children?: NavChild[];
+};
+
+/*
+  Items with `children` render as a dropdown.
+  "#" marks a page that does not exist yet.
+*/
+export const navbarLinks: NavItem[] = [
   {
     label: "Home",
     href: "/",
@@ -10,13 +25,26 @@ export const navbarLinks = [
   },
 
   {
-    label: "Tours for Foreigners",
+    label: "Tours for NRI / Foreigners",
     href: "/foreigners",
   },
 
   {
-    label: "India Tours",
-    href: "/india-tours",
+    label: "Tours",
+    children: [
+      {
+        label: "Mumbai Tours",
+        href: "#",
+      },
+      {
+        label: "India / Domestic Tours",
+        href: "/india-tours",
+      },
+      {
+        label: "International Tours",
+        href: "/international-tours",
+      },
+    ],
   },
 
   {
@@ -25,8 +53,8 @@ export const navbarLinks = [
   },
 
   {
-    label: "International Tours",
-    href: "/international-tours",
+    label: "Events & Mice",
+    href: "#",
   },
 
   {
