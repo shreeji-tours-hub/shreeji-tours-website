@@ -103,6 +103,8 @@
 .imageWrapper img {
   display: block;
 
+  mix-blend-mode: multiply;
+
   width: 100%;
   max-width: 720px;
 

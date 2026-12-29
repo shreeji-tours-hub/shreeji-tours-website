@@ -14,8 +14,7 @@ export const cabHireData = {
 
   buttonLink: "#contact",
 
-  image:
-    "https://res.cloudinary.com/dz9hxvxa/image/upload/v1786290965/Hire_Cab.png",
+  image: "/images/hire-cab.webp",
 
   imageAlt: "Luxury car rental in Mumbai",
 
