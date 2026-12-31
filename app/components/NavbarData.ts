@@ -34,7 +34,7 @@ export const navbarLinks: NavItem[] = [
     children: [
       {
         label: "Mumbai Tours",
-        href: "#",
+        href: "/mumbai-tours",
       },
       {
         label: "India / Domestic Tours",
@@ -54,7 +54,7 @@ export const navbarLinks: NavItem[] = [
 
   {
     label: "Events & Mice",
-    href: "#",
+    href: "/events-mice",
   },
 
   {
