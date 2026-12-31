@@ -433,3 +433,81 @@
   border-radius: 6px;
   text-decoration: none;
 }
+
+/* =========================
+   MONTH ACCORDION
+========================= */
+
+.monthList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.monthGroup {
+  border: 1px solid #ebe7e0;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.monthSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 16px 22px;
+
+  cursor: pointer;
+  list-style: none;
+
+  background: #fff;
+  color: #3a3a3a;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.monthSummary::-webkit-details-marker {
+  display: none;
+}
+
+.monthSummary::after {
+  content: "+";
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 22px;
+  line-height: 1;
+  color: #9a9a9a;
+}
+
+.monthGroup[open] > .monthSummary::after {
+  content: "−";
+}
+
+.monthSummary:hover {
+  background: #fafaf8;
+}
+
+.monthCount {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #8a8a8a;
+  margin-left: auto;
+  margin-right: 16px;
+}
+
+.monthGroup > .grid {
+  padding: 24px;
+}
+
+/* Trip dates shown under the route on group tour cards */
+.tripDates {
+  margin: 4px 0 0;
+
+  color: #8a8a8a;
+  font-size: 13px;
+  font-weight: 500;
+}

@@ -22,7 +22,11 @@ export default async function InternationalPage({
       <Navbar />
       <InternationalTourHero />
       <TourSearch {...params} />
-      <ToursGrid tours={tours} />
+      <ToursGrid
+        tours={tours}
+        label="POPULAR INTERNATIONAL TOURS"
+        title="Explore Popular International Tours"
+      />
       <WhyInternationalTravel />
       <TourHighlights />
       <InternationalTourCTA />

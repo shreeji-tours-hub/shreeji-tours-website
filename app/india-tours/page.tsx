@@ -20,7 +20,11 @@ export default async function IndiaToursPage({ searchParams }: SearcPageProps) {
       <Navbar />
       <IndiaToursHero />
       <TourSearch {...params} />
-      <ToursGrid tours={tours} />
+      <ToursGrid
+        tours={tours}
+        label="POPULAR INDIA TOURS"
+        title="Explore Popular India Tours"
+      />
       <WhyTravelWithUs />
       <TourHighlights />
       <IndiaToursCTA />

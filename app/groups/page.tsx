@@ -9,7 +9,7 @@ import TourHighlights from "../components/home/TourHighlights";
 import { SearcPageProps } from "@/lib/types/common.types";
 import { getTours } from "../controller/tour.controller";
 import TourSearch from "../components/common/tour-search/tour-search";
-import ToursGrid from "../components/common/tours-grid/tours-grid";
+import GroupToursTable from "../components/common/group-tours-table/group-tours-table";
 
 export default async function GroupsPage({ searchParams }: SearcPageProps) {
   const params = await searchParams;
@@ -20,7 +20,11 @@ export default async function GroupsPage({ searchParams }: SearcPageProps) {
       <Navbar />
       <GroupTourHero />
       <TourSearch {...params} />
-      <ToursGrid tours={tours} />
+      <GroupToursTable
+        tours={tours}
+        label="POPULAR GROUP TOURS"
+        title="Explore Our Group Tours"
+      />
       <WhyGroupTravel />
       <TourHighlights />
       <GroupTourCTA />
