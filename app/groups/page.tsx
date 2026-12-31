@@ -1,8 +1,8 @@
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
-import GroupTourHero from "../components/group-tours/GroupTourHero";
-import WhyGroupTravel from "../components/group-tours/WhyGroupTravel";
+import GroupsHero from "../components/groups-page/GroupsHero";
+import WhyShreejiTravel from "../components/groups-page/WhyShreejiTravel";
 import GroupTourCTA from "../components/group-tours/GroupTourCTA";
 
 import TourHighlights from "../components/home/TourHighlights";
@@ -18,14 +18,14 @@ export default async function GroupsPage({ searchParams }: SearcPageProps) {
   return (
     <main>
       <Navbar />
-      <GroupTourHero />
+      <GroupsHero />
       <TourSearch {...params} />
+      <WhyShreejiTravel />
       <GroupToursTable
         tours={tours}
         label="POPULAR GROUP TOURS"
         title="Explore Our Group Tours"
       />
-      <WhyGroupTravel />
       <TourHighlights />
       <GroupTourCTA />
       <Footer />
