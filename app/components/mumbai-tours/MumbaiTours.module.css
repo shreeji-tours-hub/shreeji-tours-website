@@ -1,0 +1,485 @@
+/* =====================================================
+   MUMBAI TOURS PAGE
+   Theme: cream surfaces, brick-red headings, gold accents
+===================================================== */
+
+.page {
+  width: 100%;
+  overflow-x: hidden;
+
+  background: #fff;
+  color: #3a3a3a;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.label {
+  display: block;
+  margin-bottom: 10px;
+
+  color: #c69214;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.primaryButton,
+.secondaryButton,
+.sideButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 14px 26px;
+  border-radius: 6px;
+
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.primaryButton {
+  background: #8b1a1a;
+  color: #fff;
+}
+
+.primaryButton:hover {
+  background: #6f1414;
+}
+
+.secondaryButton {
+  border: 1px solid #8b1a1a;
+  background: transparent;
+  color: #8b1a1a;
+}
+
+.secondaryButton:hover {
+  background: #8b1a1a;
+  color: #fff;
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero {
+  position: relative;
+  height: 80vh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.heroImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(40, 8, 8, 0.8) 0%,
+    rgba(40, 8, 8, 0.5) 50%,
+    rgba(40, 8, 8, 0.15) 100%
+  );
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto;
+  padding-top: 78px;
+
+  color: #fff;
+}
+
+.hero .label {
+  color: #f4d27a;
+}
+
+.heroContent h1 {
+  margin: 0 0 20px;
+
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.1;
+}
+
+.heroContent > p {
+  max-width: 640px;
+  margin: 0 0 30px;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero .secondaryButton {
+  border-color: #fff;
+  color: #fff;
+}
+
+.hero .secondaryButton:hover {
+  background: #fff;
+  color: #8b1a1a;
+}
+
+/* =====================================================
+   SECTION HEADINGS
+===================================================== */
+
+.sectionHeading {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.sectionHeading h2 {
+  margin: 0 0 14px;
+
+  color: #8b1a1a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.25;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+
+  color: #555;
+  font-size: 15px;
+}
+
+.meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meta svg {
+  color: #c69214;
+}
+
+/* =====================================================
+   PACKAGE
+===================================================== */
+
+.package {
+  padding: 90px 0;
+  background: #fff8e7;
+}
+
+.packageGrid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.overview {
+  margin: 0 0 30px;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.packageMain h3,
+.packageSide h3 {
+  margin: 34px 0 16px;
+
+  color: #8b1a1a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+}
+
+.packageMain h3:first-of-type {
+  margin-top: 0;
+}
+
+.highlights,
+.packageSide ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.highlights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+}
+
+.highlights li,
+.packageSide li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.highlights li svg,
+.packageSide li svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: #c69214;
+}
+
+.itinerary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.day {
+  display: flex;
+  gap: 18px;
+
+  padding: 20px 22px;
+  border: 1px solid #efe6d2;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.dayLabel {
+  flex-shrink: 0;
+
+  width: 86px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 6px;
+  background: #8b1a1a;
+  color: #fff;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.day h4 {
+  margin: 0 0 6px;
+
+  color: #8b1a1a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+}
+
+.day p {
+  margin: 0;
+  color: #555;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.packageSide {
+  position: sticky;
+  top: 110px;
+
+  padding: 30px 28px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(139, 26, 26, 0.1);
+}
+
+.packageSide h3:first-child {
+  margin-top: 0;
+}
+
+.packageSide li {
+  margin-bottom: 10px;
+  color: #444;
+}
+
+.excluded li span {
+  color: #8b1a1a;
+  font-weight: 700;
+  width: 14px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.sideButton {
+  width: 100%;
+  margin-top: 26px;
+  background: #c69214;
+  color: #fff;
+}
+
+.sideButton:hover {
+  background: #a87a0f;
+}
+
+/* =====================================================
+   EXPERIENCES
+===================================================== */
+
+.experiences {
+  padding: 90px 0;
+}
+
+.experienceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.experienceCard {
+  overflow: hidden;
+  border: 1px solid #efe6d2;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.experienceImage {
+  height: 210px;
+  overflow: hidden;
+}
+
+.experienceImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.experienceBody {
+  padding: 22px 24px 26px;
+}
+
+.experienceBody h3 {
+  margin: 0 0 10px;
+
+  color: #8b1a1a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+}
+
+.experienceBody p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* =====================================================
+   CALL TO ACTION
+===================================================== */
+
+.cta {
+  padding: 80px 0;
+  background: #8b1a1a;
+  color: #fff;
+  text-align: center;
+}
+
+.cta h2 {
+  margin: 0 0 14px;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(28px, 3vw, 38px);
+}
+
+.cta > .container > p {
+  max-width: 640px;
+  margin: 0 auto 30px;
+  font-size: 16px;
+  line-height: 1.7;
+  opacity: 0.92;
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.cta .primaryButton {
+  background: #c69214;
+}
+
+.cta .primaryButton:hover {
+  background: #a87a0f;
+}
+
+.cta .secondaryButton {
+  border-color: #fff;
+  color: #fff;
+}
+
+.cta .secondaryButton:hover {
+  background: #fff;
+  color: #8b1a1a;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1000px) {
+  .packageGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .packageSide {
+    position: static;
+  }
+
+  .experienceGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .experienceGrid,
+  .highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    height: auto;
+    min-height: 620px;
+  }
+
+  .heroContent {
+    padding-top: 110px;
+    padding-bottom: 60px;
+  }
+
+  .day {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
