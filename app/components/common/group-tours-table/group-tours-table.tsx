@@ -121,6 +121,7 @@ export default function GroupToursTable({
                   <th>Cost</th>
                   <th>Registration Form</th>
                   <th>Ad Image</th>
+                  <th>View Details</th>
                 </tr>
               </thead>
 
@@ -136,11 +137,7 @@ export default function GroupToursTable({
 
                       <td>{formatNightsDays(tour.durationInDays)}</td>
 
-                      <td className={styles.strong}>
-                        <a href={`/tours/${tour.slug?.current}`}>
-                          {tour.title}
-                        </a>
-                      </td>
+                      <td className={styles.strong}>{tour.title}</td>
 
                       <td>
                         {tour.highlights?.length
@@ -180,6 +177,14 @@ export default function GroupToursTable({
                         ) : (
                           "—"
                         )}
+                      </td>
+                      <td>
+                        <a
+                          href={`/tours/${tour.slug?.current}`}
+                          className={styles.detailsButton}
+                        >
+                          View Details
+                        </a>
                       </td>
                     </tr>
                   );
