@@ -56,7 +56,6 @@
   gap: 12px;
 }
 
-.chip,
 .chipPrimary {
   display: inline-flex;
   align-items: center;
@@ -69,18 +68,6 @@
   font-weight: 600;
   text-decoration: none;
   transition: background 0.2s ease, color 0.2s ease;
-}
-
-.chip {
-  border: 1px solid #d7b8b8;
-  background: #fff;
-  color: #8b1a1a;
-}
-
-.chip:hover {
-  background: #8b1a1a;
-  border-color: #8b1a1a;
-  color: #fff;
 }
 
 .chipPrimary {

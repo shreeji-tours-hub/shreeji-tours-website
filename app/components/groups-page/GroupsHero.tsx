@@ -1,13 +1,6 @@
 import Link from "next/link";
-import { CalendarDays, Globe2, Sparkles, Users } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 import styles from "./GroupsHero.module.css";
-
-const chips = [
-  { label: "2027 Tours", href: "/groups", icon: CalendarDays, primary: true },
-  { label: "Spiritual Tours", href: "/groups?tourType=Spiritual", icon: Sparkles },
-  { label: "Family Tours", href: "/groups", icon: Users },
-  { label: "International Tours", href: "/international-tours", icon: Globe2 },
-];
 
 export default function GroupsHero() {
   return (
@@ -27,16 +20,10 @@ export default function GroupsHero() {
         </p>
 
         <div className={styles.chips}>
-          {chips.map(({ label, href, icon: Icon, primary }) => (
-            <Link
-              key={label}
-              href={href}
-              className={primary ? styles.chipPrimary : styles.chip}
-            >
-              <Icon size={17} />
-              {label}
-            </Link>
-          ))}
+          <Link href="/groups" className={styles.chipPrimary}>
+            <CalendarDays size={17} />
+            2027 Tours
+          </Link>
         </div>
       </div>
 
