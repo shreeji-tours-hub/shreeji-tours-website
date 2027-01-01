@@ -49,6 +49,11 @@
   background: #fdf1d8;
 }
 
+/* Keeps the full date range on one line; the column widens to fit. */
+.date {
+  white-space: nowrap;
+}
+
 .strong {
   font-weight: 700;
   color: #1f1f1f;

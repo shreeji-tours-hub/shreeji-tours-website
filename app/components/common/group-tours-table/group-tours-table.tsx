@@ -120,7 +120,7 @@ export default function GroupToursTable({
                   <th>What Makes It Special</th>
                   <th>Cost</th>
                   <th>Registration Form</th>
-                  <th>Ad Image</th>
+                  <th>AD</th>
                   <th>View Details</th>
                 </tr>
               </thead>
@@ -133,7 +133,9 @@ export default function GroupToursTable({
                     <tr key={tour.slug?.current ?? tour._id}>
                       <td>{formatMonth(tour.startDate)}</td>
 
-                      <td>{formatTourDate(tour.startDate, tour.endDate)}</td>
+                      <td className={styles.date}>
+                        {formatTourDate(tour.startDate, tour.endDate)}
+                      </td>
 
                       <td>{formatNightsDays(tour.durationInDays)}</td>
 
