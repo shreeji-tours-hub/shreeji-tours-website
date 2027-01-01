@@ -73,8 +73,8 @@ export default function MumbaiToursPage({ tours }: Props) {
       {/* =====================================================
           TOURS (FROM SANITY)
       ===================================================== */}
-      {/* Scroll margin keeps the heading clear of the sticky navbar. */}
-      <div id="tours" style={{ scrollMarginTop: "80px" }}>
+      {/* Scroll margin keeps the heading clear of the navbar and group tours strip. */}
+      <div id="tours" style={{ scrollMarginTop: "120px" }}>
         <ToursGrid
           tours={tours}
           label="MUMBAI TOURS"

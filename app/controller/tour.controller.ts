@@ -77,3 +77,36 @@ export const getTour = async (slug: string) => {
 
   return tour;
 };
+
+export type GroupTourPromo = {
+  title: string;
+  slug: string;
+  startDate?: string;
+};
+
+/* Group tours that have not started yet, soonest first, for the site-wide strip.
+   Cached for five minutes. Returns none on failure, so it can never break a page. */
+export const getUpcomingGroupTours = async (): Promise<GroupTourPromo[]> => {
+  try {
+    const tours = await client.fetch<GroupTourPromo[]>(
+      `*[_type == "tourPackage" && tour->name == "Group Tours" && defined(slug.current)]
+        | order(coalesce(startDate, "9999") asc){
+          title,
+          "slug": slug.current,
+          startDate,
+        }`,
+      {},
+      { next: { revalidate: 300 } },
+    );
+
+    // Today's date in India, as "YYYY-MM-DD".
+    const today = new Date().toLocaleDateString("en-CA", {
+      timeZone: "Asia/Kolkata",
+    });
+
+    return tours.filter((tour) => !tour.startDate || tour.startDate >= today);
+  } catch (error) {
+    console.error("Could not load group tours for the strip:", error);
+    return [];
+  }
+};
