@@ -186,6 +186,12 @@ export const tourPackage = defineType({
     }),
 
     defineField({
+      name: 'subtitle',
+      title: 'Subtitle',
+      type: 'string',
+    }),
+
+    defineField({
       name: 'overview',
       title: 'Overview',
       type: 'text',
@@ -268,6 +274,34 @@ export const tourPackage = defineType({
       title: 'Exclusions',
       type: 'array',
       of: [{type: 'string'}],
+    }),
+
+    defineField({
+      name: 'placesCovered',
+      title: 'Places We Cover',
+      type: 'array',
+      of: [{type: 'string'}],
+    }),
+
+    defineField({
+      name: 'idealFor',
+      title: 'Ideal For / Experience',
+      type: 'array',
+      of: [{type: 'string'}],
+    }),
+
+    defineField({
+      name: 'importantInformation',
+      title: 'Important Information',
+      type: 'array',
+      of: [{type: 'string'}],
+    }),
+
+    defineField({
+      name: 'mapLink',
+      title: 'Google Map Link',
+      type: 'url',
+      validation: (Rule) => Rule.uri({scheme: ['http', 'https']}),
     }),
   ],
 
