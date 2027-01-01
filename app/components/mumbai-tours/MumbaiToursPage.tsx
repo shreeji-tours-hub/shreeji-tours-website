@@ -1,7 +1,9 @@
+import type { ComponentProps } from "react";
 import Link from "next/link";
 import { Check, Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 
 import styles from "./MumbaiTours.module.css";
+import ToursGrid from "@/app/components/common/tours-grid/tours-grid";
 import { tourDetails } from "@/app/components/tours/TourDetailsData";
 import { featuredForeignTours } from "@/app/components/foreign-tours/PopularForeignToursData";
 
@@ -20,7 +22,12 @@ const mumbaiExperiences = featuredForeignTours.filter((tour) =>
   ),
 );
 
-export default function MumbaiToursPage() {
+type Props = {
+  /** Mumbai tour packages from Sanity. */
+  tours: ComponentProps<typeof ToursGrid>["tours"];
+};
+
+export default function MumbaiToursPage({ tours }: Props) {
   return (
     <main className={styles.page}>
       {/* =====================================================
@@ -47,8 +54,8 @@ export default function MumbaiToursPage() {
           </p>
 
           <div className={styles.heroActions}>
-            <a href="#package" className={styles.primaryButton}>
-              View Package
+            <a href="#tours" className={styles.primaryButton}>
+              View Tours
             </a>
 
             <a
@@ -62,6 +69,18 @@ export default function MumbaiToursPage() {
           </div>
         </div>
       </section>
+
+      {/* =====================================================
+          TOURS (FROM SANITY)
+      ===================================================== */}
+      {/* Scroll margin keeps the heading clear of the sticky navbar. */}
+      <div id="tours" style={{ scrollMarginTop: "80px" }}>
+        <ToursGrid
+          tours={tours}
+          label="MUMBAI TOURS"
+          title="Explore Our Mumbai Tours"
+        />
+      </div>
 
       {/* =====================================================
           PACKAGE
