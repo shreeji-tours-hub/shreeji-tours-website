@@ -1,5 +1,6 @@
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
+import EnquiryForm from "./enquiry-form";
 import styles from "./tour-details.module.css";
 
 interface Props {
@@ -245,47 +246,7 @@ export default async function TourDetails({ tour }: Props) {
                   shortly.
                 </p>
 
-                <input type="text" placeholder="Full Name" />
-
-                <input type="email" placeholder="Email Address" />
-
-                <input type="tel" placeholder="Mobile Number" />
-
-                <div className={styles.dateField}>
-                  <label htmlFor="start-date">Tour Date</label>
-
-                  <input id="start-date" type="date" />
-                </div>
-
-                <input
-                  type="number"
-                  placeholder="Number of Travelers"
-                  min="1"
-                />
-
-                {/* NUMBER OF NIGHTS */}
-
-                <input type="number" placeholder="Number of Nights" min="1" />
-
-                {/* SELECT HOTEL */}
-
-                <select defaultValue="">
-                  <option value="" disabled>
-                    Select Hotel
-                  </option>
-
-                  <option value="5-star">5 Star</option>
-
-                  <option value="4-star">4 Star</option>
-
-                  <option value="3-star">3 Star</option>
-                </select>
-
-                <textarea placeholder="Additional Requirements" rows={4} />
-
-                <button type="button" className={styles.enquiryButton}>
-                  SEND ENQUIRY
-                </button>
+                <EnquiryForm tourCode={tour.code} tourTitle={tour.title} />
               </aside>
             </div>
           </div>

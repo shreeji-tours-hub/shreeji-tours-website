@@ -542,6 +542,38 @@
   transform: translateY(-1px);
 }
 
+.enquiryButton:disabled {
+  opacity: 0.65;
+
+  cursor: wait;
+}
+
+.enquiryCard input[readonly] {
+  background: #f7f3ee;
+}
+
+.enquiryError {
+  margin: 0 0 10px;
+
+  color: #a80000;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.enquiryCard > .enquirySuccess {
+  margin: 0;
+  padding: 14px;
+
+  background: #eef7ee;
+
+  border-radius: 5px;
+
+  color: #1d5c26;
+
+  font-size: 14px;
+}
+
 /* =====================================================
    INCLUSIONS / EXCLUSIONS
 ===================================================== */
